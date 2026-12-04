@@ -37,10 +37,26 @@ Os arquivos ficam na raiz do projeto, ao lado do `package.json`:
 |---------|----|
 | `npm run dev` | `.env`, depois `.env.development` |
 | `npm run build` | `.env`, depois `.env.production` |
+| `npm run build-stage` | `.env`, depois `.env.stage` |
 
 - `.env` é opcional e guarda os valores compartilhados pelos dois. Quando um nome está nos dois arquivos, o segundo vence.
 - Se você só tem um `.env`, ele é usado no dev **e** no build.
 - Nenhum arquivo → `process.env` é um objeto vazio.
+
+### Outros ambientes de build {#other-build-environments}
+
+`npm run build` lê `.env.production` por padrão. Para gerar o build de outro ambiente (um site de staging, por exemplo), defina `BUILD_ENV` com um nome e o build lê `.env.<nome>` no lugar de `.env.production`. Adicione um script para isso:
+
+```json title="package.json"
+{
+  "scripts": {
+    "build": "olum-compiler build",
+    "build-stage": "BUILD_ENV=stage olum-compiler build"
+  }
+}
+```
+
+`npm run build-stage` lê `.env`, depois `.env.stage`. Qualquer nome serve: `BUILD_ENV=qa` lê `.env.qa`. Os nomes podem usar letras, dígitos, `_` e `-`; qualquer outra coisa é ignorada e `.env.production` é usado. `BUILD_ENV` só afeta o build: o dev sempre lê `.env.development`.
 
 ## Formato do arquivo {#file-format}
 

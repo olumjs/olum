@@ -37,10 +37,26 @@ API_URL="https://api.example.com"
 |---------|-------|
 | `npm run dev` | `.env`、次に `.env.development` |
 | `npm run build` | `.env`、次に `.env.production` |
+| `npm run build-stage` | `.env`、次に `.env.stage` |
 
 - `.env` は任意で、両方に共通の値を書きます。同じ名前が両方のファイルにある場合は、後のファイルが優先されます。
 - `.env` だけがある場合は、dev **と**ビルドの両方で使われます。
 - ファイルが1つもない → `process.env` は空のオブジェクトです。
+
+### ほかのビルド環境 {#other-build-environments}
+
+`npm run build` は既定で `.env.production` を読み込みます。別の環境（たとえばステージングサイト）向けにビルドするには、`BUILD_ENV` に名前を設定します。すると、ビルドは `.env.production` の代わりに `.env.<名前>` を読み込みます。そのためのスクリプトを追加します：
+
+```json title="package.json"
+{
+  "scripts": {
+    "build": "olum-compiler build",
+    "build-stage": "BUILD_ENV=stage olum-compiler build"
+  }
+}
+```
+
+`npm run build-stage` は `.env`、次に `.env.stage` を読み込みます。名前は自由です：`BUILD_ENV=qa` なら `.env.qa` を読み込みます。名前には英字、数字、`_`、`-` が使えます。それ以外は無視されて `.env.production` が使われます。`BUILD_ENV` はビルドにだけ影響し、dev は常に `.env.development` を読み込みます。
 
 ## ファイルの書き方 {#file-format}
 

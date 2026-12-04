@@ -37,10 +37,26 @@ API_URL="https://api.example.com"
 |---------|-------|
 | `npm run dev` | `.env`，然后 `.env.development` |
 | `npm run build` | `.env`，然后 `.env.production` |
+| `npm run build-stage` | `.env`，然后 `.env.stage` |
 
 - `.env` 是可选的，存放两者共用的值。同一个名字在两个文件里都有时，后读的文件优先。
 - 如果只有 `.env`，dev **和**构建都会用它。
 - 一个文件都没有 → `process.env` 是一个空对象。
+
+### 其他构建环境 {#other-build-environments}
+
+`npm run build` 默认读取 `.env.production`。要为其他环境（比如预发布站点）构建，把 `BUILD_ENV` 设为一个名字，构建就会读取 `.env.<名字>`，而不是 `.env.production`。为它添加一个脚本：
+
+```json title="package.json"
+{
+  "scripts": {
+    "build": "olum-compiler build",
+    "build-stage": "BUILD_ENV=stage olum-compiler build"
+  }
+}
+```
+
+`npm run build-stage` 读取 `.env`，然后 `.env.stage`。名字可以随意：`BUILD_ENV=qa` 读取 `.env.qa`。名字可以用字母、数字、`_` 和 `-`；其他内容会被忽略，改用 `.env.production`。`BUILD_ENV` 只影响构建：dev 始终读取 `.env.development`。
 
 ## 文件格式 {#file-format}
 
