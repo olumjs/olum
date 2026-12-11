@@ -1,6 +1,7 @@
 ---
 title: Component File Structure
 group: Getting Started
+description: A component is one .html file: a <script> for its data and functions, an optional <style> scoped to the component, and the HTML template.
 order: 10
 ---
 

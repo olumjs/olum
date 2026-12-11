@@ -51,6 +51,7 @@ export default (function () {
     },
 
     headMark: "data-olum-head",
+    headParked: "data-olum-parked",
 
     headKey(node) {
       if (!node || node.nodeType !== 1) return null;
@@ -92,20 +93,53 @@ export default (function () {
       return null;
     },
 
-    headParking(create) {
-      let tpl = document.head.querySelector("template[" + olum.headMark + "]");
-      if (!tpl && create) {
-        tpl = document.createElement("template");
-        tpl.setAttribute(olum.headMark, "");
-        document.head.appendChild(tpl);
+    parkedTags() {
+      const box = document.head.querySelector(
+        "script[" + olum.headParked + "]",
+      );
+      if (box) {
+        try {
+          const list = JSON.parse(box.textContent || "[]");
+          return Array.isArray(list) ? list : [];
+        } catch (e) {
+          return [];
+        }
       }
-      return tpl;
+      const tpl = document.head.querySelector(
+        "template[" + olum.headMark + "]",
+      );
+      return tpl
+        ? Array.prototype.map.call(
+            tpl.content.children,
+            (node) => node.outerHTML,
+          )
+        : [];
+    },
+
+    parkTag(node) {
+      let box = document.head.querySelector("script[" + olum.headParked + "]");
+      const list = olum.parkedTags();
+      if (!box) {
+        box = document.createElement("script");
+        box.type = "application/json";
+        box.setAttribute(olum.headParked, "");
+        document.head.appendChild(box);
+      }
+      list.push(node.outerHTML);
+      box.textContent = JSON.stringify(list).replace(/</g, "\\u003c");
+      node.parentNode.removeChild(node);
+      return list.length - 1;
+    },
+
+    unparkTag(html) {
+      const doc = document.implementation.createHTMLDocument("");
+      doc.head.innerHTML = html || "";
+      const node = doc.head.firstElementChild;
+      return node ? document.importNode(node, true) : null;
     },
 
     resetHead() {
-      const tpl = olum.headParking(false);
-
-      const held = tpl ? Array.prototype.slice.call(tpl.content.children) : [];
+      const held = olum.parkedTags().map(olum.unparkTag);
       const mine = document.head.querySelectorAll(
         "[" + olum.headMark + "]:not(template)",
       );
@@ -120,7 +154,12 @@ export default (function () {
           gap.parentNode.removeChild(gap);
         node.parentNode.removeChild(node);
       });
-      if (tpl && tpl.parentNode) tpl.parentNode.removeChild(tpl);
+      const parking = document.head.querySelectorAll(
+        "script[" + olum.headParked + "], template[" + olum.headMark + "]",
+      );
+      Array.prototype.forEach.call(parking, (node) =>
+        node.parentNode.removeChild(node),
+      );
     },
 
     headOwner: null,
@@ -154,10 +193,7 @@ export default (function () {
             const mark = held.getAttribute(olum.headMark);
             anchor = held.nextSibling;
             if (mark === null) {
-              const tpl = olum.headParking(true);
-              slot = String(tpl.content.children.length);
-              document.head.removeChild(held);
-              tpl.content.appendChild(held);
+              slot = String(olum.parkTag(held));
             } else {
               slot = mark;
               document.head.removeChild(held);

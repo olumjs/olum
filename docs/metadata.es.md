@@ -2,7 +2,7 @@
 title: Metadatos de página y SEO
 group: Compilación y SEO
 order: 230
-source: 99b6016ebaac
+source: 1614b6ae872f
 ---
 
 Una página puede definir su propio `<head>` (título, descripción, tarjetas sociales, enlace canonical, JSON-LD) directamente dentro de su `page.html`:
@@ -79,7 +79,7 @@ Pon las etiquetas de todo el sitio (`charset`, `viewport`, favicon, hoja de esti
 Cada vez que se carga una ruta, Olum **primero restablece el head a `public/index.html`** y luego aplica las etiquetas de la nueva página. Así, un `og:image` de la página anterior nunca se cuela en la siguiente. Una página sin `<head>` obtiene exactamente el head original.
 
 :::note
-Las etiquetas reemplazadas se guardan en un `<template data-olum-head>` oculto (así es como una página [prerenderizada](/docs/prerendering) puede restaurarlas), y las etiquetas que añade una página llevan un atributo `data-olum-head`. Ambas cosas son inofensivas; ignóralas.
+Las etiquetas reemplazadas se guardan como JSON en un `<script type="application/json" data-olum-parked>` (así es como una página [prerenderizada](/docs/prerendering) puede restaurarlas), y las etiquetas que añade una página llevan un atributo `data-olum-head`. Ambas cosas son inofensivas; ignóralas.
 :::
 
 ## Datos estructurados (JSON-LD) {#structured-data-json-ld}

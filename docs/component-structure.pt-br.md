@@ -1,8 +1,9 @@
 ---
 title: Estrutura do arquivo de componente
 group: Primeiros passos
+description: Um componente é um arquivo .html: um <script> com seus dados e funções, um <style> opcional com escopo próprio e o template HTML.
 order: 10
-source: 59f27b670f3a
+source: 54383bff23cb
 ---
 
 Um componente é um arquivo `.html`. Ele pode ter três partes:

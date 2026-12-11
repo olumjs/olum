@@ -2,7 +2,7 @@
 title: ページのメタデータと SEO
 group: ビルドと SEO
 order: 230
-source: 99b6016ebaac
+source: 1614b6ae872f
 ---
 
 ページは、その `page.html` の中で自分の `<head>`（タイトル、説明、ソーシャルカード、canonical リンク、JSON-LD）を設定できます：
@@ -79,7 +79,7 @@ source: 99b6016ebaac
 ルートが読み込まれるたびに、Olum は**まず head を `public/index.html` の状態に戻し**、それから新しいページのタグを適用します。そのため、前のページの `og:image` が次のページに漏れることはありません。`<head>` のないページは、元の head とまったく同じになります。
 
 :::note
-置き換えられたタグは非表示の `<template data-olum-head>` に保存され（[プリレンダリング](/docs/prerendering)されたページはこれを使ってタグを復元します）、ページが追加したタグには `data-olum-head` 属性が付きます。どちらも害はないので、無視してください。
+置き換えられたタグは JSON として `<script type="application/json" data-olum-parked>` に保存され（[プリレンダリング](/docs/prerendering)されたページはこれを使ってタグを復元します）、ページが追加したタグには `data-olum-head` 属性が付きます。どちらも害はないので、無視してください。
 :::
 
 ## 構造化データ（JSON-LD） {#structured-data-json-ld}

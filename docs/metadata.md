@@ -78,7 +78,7 @@ Put site-wide tags (`charset`, `viewport`, favicon, stylesheet, `theme-color`) i
 Every time a route loads, Olum **resets the head to `public/index.html` first**, then applies the new page's tags. So an `og:image` from the last page never leaks into the next one. A page without a `<head>` gets exactly the original head.
 
 :::note
-Replaced tags are kept in a hidden `<template data-olum-head>` (this is how a [prerendered](/docs/prerendering) page can restore them), and tags added by a page get a `data-olum-head` attribute. Both are harmless; ignore them.
+Replaced tags are kept as JSON in a `<script type="application/json" data-olum-parked>` (this is how a [prerendered](/docs/prerendering) page can restore them), and tags added by a page get a `data-olum-head` attribute. Both are harmless; ignore them.
 :::
 
 ## Structured data (JSON-LD)

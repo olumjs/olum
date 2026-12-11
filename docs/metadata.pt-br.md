@@ -2,7 +2,7 @@
 title: Metadados da página e SEO
 group: Build e SEO
 order: 230
-source: 99b6016ebaac
+source: 1614b6ae872f
 ---
 
 Uma página pode definir o seu próprio `<head>` (título, descrição, cards sociais, link canonical, JSON-LD) direto no seu `page.html`:
@@ -79,7 +79,7 @@ Coloque as tags do site inteiro (`charset`, `viewport`, favicon, folha de estilo
 Toda vez que uma rota carrega, o Olum **primeiro volta o head para o de `public/index.html`** e depois aplica as tags da nova página. Assim, um `og:image` da página anterior nunca vaza para a próxima. Uma página sem `<head>` fica exatamente com o head original.
 
 :::note
-As tags substituídas ficam guardadas em um `<template data-olum-head>` oculto (é assim que uma página [pré-renderizada](/docs/prerendering) consegue restaurá-las), e as tags adicionadas por uma página recebem um atributo `data-olum-head`. Os dois são inofensivos; ignore-os.
+As tags substituídas ficam guardadas como JSON em um `<script type="application/json" data-olum-parked>` (é assim que uma página [pré-renderizada](/docs/prerendering) consegue restaurá-las), e as tags adicionadas por uma página recebem um atributo `data-olum-head`. Os dois são inofensivos; ignore-os.
 :::
 
 ## Dados estruturados (JSON-LD) {#structured-data-json-ld}

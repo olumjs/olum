@@ -1,8 +1,9 @@
 ---
 title: コンポーネントファイルの構成
 group: はじめに
+description: コンポーネントは 1 つの .html ファイルです。データと関数の <script>、そのコンポーネントだけに効く任意の <style>、HTML テンプレートで構成されます。
 order: 10
-source: 59f27b670f3a
+source: 54383bff23cb
 ---
 
 コンポーネントは 1 つの `.html` ファイルです。3 つの部分を持てます：

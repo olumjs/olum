@@ -1,8 +1,9 @@
 ---
 title: 组件文件结构
 group: 入门
+description: 一个组件就是一个 .html 文件：放数据和函数的 <script>、只作用于该组件的可选 <style>，以及 HTML 模板。
 order: 10
-source: 59f27b670f3a
+source: 54383bff23cb
 ---
 
 一个组件就是一个 `.html` 文件。它可以包含三个部分：

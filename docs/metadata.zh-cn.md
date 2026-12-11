@@ -2,7 +2,7 @@
 title: 页面元数据与 SEO
 group: 构建与 SEO
 order: 230
-source: 99b6016ebaac
+source: 1614b6ae872f
 ---
 
 页面可以直接在它的 `page.html` 中设置自己的 `<head>`（标题、描述、社交卡片、canonical 链接、JSON-LD）：
@@ -79,7 +79,7 @@ source: 99b6016ebaac
 每次加载路由时，Olum 都会**先把 head 重置为 `public/index.html`**，然后再应用新页面的标签。所以上一个页面的 `og:image` 永远不会泄漏到下一个页面。没有 `<head>` 的页面得到的就是原始的 head。
 
 :::note
-被替换的标签会保存在一个隐藏的 `<template data-olum-head>` 中（[预渲染](/docs/prerendering)的页面就是靠它来恢复这些标签的），页面添加的标签会带有 `data-olum-head` 属性。两者都无害，忽略它们即可。
+被替换的标签会保存在一个 `<script type="application/json" data-olum-parked>` 中（[预渲染](/docs/prerendering)的页面就是靠它来恢复这些标签的），页面添加的标签会带有 `data-olum-head` 属性。两者都无害，忽略它们即可。
 :::
 
 ## 结构化数据（JSON-LD） {#structured-data-json-ld}

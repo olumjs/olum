@@ -948,9 +948,16 @@ function withHead(head) {
   return env;
 }
 const headHtml = (document) => document.head.innerHTML.replace(/\s+/g, " ");
+
 const parked = (document) => {
-  const tpl = document.head.querySelector("template[data-olum-head]");
-  return tpl ? tpl.innerHTML.replace(/\s+/g, " ") : "";
+  const box = document.head.querySelector("script[data-olum-parked]");
+  return box ? JSON.parse(box.textContent).join("").replace(/\s+/g, " ") : "";
+};
+
+const liveHead = (document) => {
+  const head = document.head.cloneNode(true);
+  head.querySelectorAll("script[data-olum-parked]").forEach((n) => n.remove());
+  return head.innerHTML.replace(/\s+/g, " ");
 };
 
 check(
@@ -1029,13 +1036,15 @@ check("charset, canonical and ld+json each override their own slot", () => {
   olum.applyHead(
     `<meta charset="utf-8" /><link rel="canonical" href="/new" /><script type="application/ld+json">{"a":2}</script>`,
   );
-  const html = headHtml(document);
+  const html = liveHead(document);
   return (
-    !/UTF-8/.test(html.replace(parked(document), "")) &&
+    !/UTF-8/.test(html) &&
     /href="\/new"/.test(html) &&
-    !/href="\/old"/.test(html.replace(parked(document), "")) &&
+    !/href="\/old"/.test(html) &&
     /\{"a":2\}/.test(html) &&
-    !/\{"a":1\}/.test(html.replace(parked(document), ""))
+    !/\{"a":1\}/.test(html) &&
+    /UTF-8/.test(parked(document)) &&
+    /\/old/.test(parked(document))
   );
 });
 
@@ -1065,6 +1074,53 @@ check(
     return (
       after === headHtml(clean.document) && !/og:title|Match page/.test(after)
     );
+  },
+);
+
+check(
+  "a prerendered head holds one <title> and one description in its source",
+  () => {
+    const { olum, document } = withHead(
+      BASELINE_HEAD + `<meta name="description" content="Shell" />`,
+    );
+    olum.applyHead(
+      `<title>Match page</title><meta name="description" content="Page" />`,
+    );
+    const source = document.head.innerHTML;
+    return (
+      (source.match(/<title/g) || []).length === 1 &&
+      (source.match(/<meta name="description"/g) || []).length === 1 &&
+      !/<template/.test(source) &&
+      /<script type="application\/json" data-olum-parked="">/.test(source)
+    );
+  },
+);
+
+check("parked markup can't close its own <script>", () => {
+  const { olum, document } = withHead(
+    BASELINE_HEAD + `<meta name="description" content="</script><b>x</b>" />`,
+  );
+  olum.applyHead(`<meta name="description" content="Page" />`);
+  const box = document.head.querySelector("script[data-olum-parked]");
+  return (
+    !/<\//.test(box.textContent) &&
+    JSON.parse(box.textContent)[0].indexOf("</script>") !== -1
+  );
+});
+
+check(
+  "a head prerendered with the old <template> parking still round-trips",
+  () => {
+    const legacy =
+      `<title data-olum-head="0">Match page</title><meta charset="UTF-8" /><meta name="generator" content="OlumJS" />` +
+      `<link rel="stylesheet" href="/main.css" /><meta property="og:title" content="A" data-olum-head="" />` +
+      `<template data-olum-head=""><title>Olum Project</title></template>`;
+    const cold = withHead(legacy);
+    cold.olum.applyHead("");
+    const after = headHtml(cold.document);
+    const clean = withHead();
+    clean.olum.applyHead("");
+    return after === headHtml(clean.document) && !/<template/.test(after);
   },
 );
 
